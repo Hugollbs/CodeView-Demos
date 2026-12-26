@@ -57,12 +57,16 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .block.dim { opacity: .3; }
 
 #links { display: flex; flex-direction: column; }
-.filters { display: flex; gap: 8px; margin-bottom: 12px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .filters button { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; font-size: 11.5px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .filters [aria-pressed=false] { opacity: .4; }
-.filters i { width: 18px; border-top: 2px solid var(--accent); }
-.filters .test i { border-top: 2px dashed var(--test); }
+.filters i { width: 18px; border-top: 2px solid var(--c); }
+.filters .t-teste i, .filters .t-cite i { border-top-style: dashed; }
+.filters .t-genere i { border-top-style: dotted; }
+/* Une couleur par type de lien, partagée entre les flèches et les boutons. */
+.t-import { --c: var(--accent); } .t-herite { --c: #bf5af2; } .t-utilise { --c: #64d2ff; } .t-charge { --c: #ff9f0a; }
+.t-lance { --c: #ff453a; } .t-cite { --c: #98989d; } .t-genere { --c: #ffd60a; } .t-teste { --c: var(--test); }
 .graph { position: relative; flex: none; }
 .graph svg.arrows { position: absolute; inset: 0; }
 .graph h3 { position: absolute; top: 0; margin: 0; width: 170px; text-align: center; font-size: 13px; color: var(--muted); }
@@ -74,10 +78,10 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .graph .block.dim { opacity: 1; background: var(--surface); }
 .graph .block.dim > * { opacity: .3; }
 .arrow { transition: opacity .12s ease-out; }
-.arrow path { fill: none; stroke: var(--accent); stroke-width: 1.6; }
-.arrow polygon { fill: var(--accent); }
-.arrow.test path { stroke: var(--test); stroke-dasharray: 7 3; }
-.arrow.test polygon { fill: var(--test); }
+.arrow path { fill: none; stroke: var(--c); stroke-width: 1.6; }
+.arrow polygon { fill: var(--c); }
+.arrow.t-teste path, .arrow.t-cite path { stroke-dasharray: 7 3; }
+.arrow.t-genere path { stroke-dasharray: 2 3; }
 
 #tree ul { list-style: none; margin: 0; padding-left: 18px; } #tree > ul { padding-left: 0; }
 #tree li { margin: 3px 0; } #tree summary { cursor: pointer; font-weight: 600; }
@@ -109,17 +113,14 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 <main>
 <section id="overview"></section>
 <section id="links" hidden>
-<div class="filters">
-<button type="button" data-kind="code" class="code" aria-pressed="true"><i></i>Programme</button>
-<button type="button" data-kind="test" class="test" aria-pressed="false"><i></i>Tests</button>
-</div>
+<div class="filters" id="filters"></div>
 <div id="graph" class="graph"></div>
 </section>
 <section id="tree" hidden><ul><li><details open><summary>docs/<span class='note'>Documentation et images de présentation.</span></summary><ul><li>home.jpg</li></ul></details></li><li><details open><summary>static/</summary><ul><li>app.js<span class='note'>Anime la page : demande les données au serveur et dessine séances et courbes.</span></li><li>index.html<span class='note'>La page affichée dans le navigateur.</span></li><li>style.css<span class='note'>L&#x27;apparence de la page : couleurs, tailles, disposition.</span></li></ul></details></li><li>app.py<span class='note'>Serveur web du coach et boucle de synchronisation.</span></li><li>coach.py<span class='note'>Logique du coach : lecture assemblée, écriture contrôlée, liste de ce qui manque.</span></li><li>config.py<span class='note'>Configuration lue depuis l&#x27;environnement ou le fichier .env.</span></li><li>fit.py<span class='note'>Lecteur FIT minimal : points (message 20) et tours (message 19).</span></li><li>garmin.py<span class='note'>Client minimal de la Garmin Connect Personal API (lecture seule).</span></li><li>guide.md<span class='note'>Mode d&#x27;emploi pour l&#x27;assistant IA qui remplit et lit le tableau de bord.</span></li><li>LICENSE<span class='note'>Conditions dans lesquelles on peut réutiliser le code.</span></li><li>README.md<span class='note'>Présentation du projet : à lire en premier.</span></li><li>sante.py<span class='note'>Mesures quotidiennes fournies par l&#x27;API : sommeil, VFC, VO2 max, FC de repos, Body Battery, stress.</span></li><li>store.py<span class='note'>Base SQLite : la seule source de vérité du coach.</span></li><li>sync.py<span class='note'>Synchronisation Garmin -&gt; base. L&#x27;ordre compte : l&#x27;utile d&#x27;abord, les gros téléchargements ensuite.</span></li><li>test_app.py<span class='note'>Tests avec un faux serveur Garmin et une base temporaire.</span></li></ul></section>
 <aside id="panel" aria-live="polite"></aside>
 </main>
 <footer><span>16 fichiers · 2013 lignes</span><span>Python (9), Markdown (2), JavaScript (1), HTML (1), CSS (1)</span></footer>
-<script type="application/json" id="data">{"zones": [{"id": "zone:entry", "title": "Points d'entrée", "path": "", "text": "Là où tout commence : aucun autre fichier du projet ne les utilise, ce sont eux qui font appel aux autres.", "blocks": ["app.py"]}, {"id": "zone:high", "title": "Assemblage", "path": "", "text": "Fichiers qui combinent plusieurs autres pour former les fonctions du programme.", "blocks": ["static/index.html", "coach.py", "sante.py", "sync.py"]}, {"id": "zone:core", "title": "Cœur", "path": "", "text": "Fichiers intermédiaires : ils s'appuient sur le socle et servent à l'assemblage.", "blocks": ["store.py"]}, {"id": "zone:base", "title": "Socle", "path": "", "text": "Les fondations : beaucoup s'en servent, et ils n'ont besoin d'aucun autre fichier du projet.", "blocks": ["static/app.js", "static/style.css", "config.py", "fit.py", "garmin.py"]}, {"id": "zone:test", "title": "Tests", "path": "", "text": "Vérifications automatiques que le programme fonctionne comme prévu.", "blocks": ["test_app.py"]}, {"id": "zone:alone", "title": "À part", "path": "", "text": "Documentation, réglages et fichiers sans lien détecté avec les autres.", "blocks": ["guide.md", "LICENSE", "README.md"]}], "blocks": [{"id": "static/app.js", "name": "app.js", "role": "base", "icon": "code", "text": "Anime la page : demande les données au serveur et dessine séances et courbes.", "origin": "claude", "lines": 612, "language": "JavaScript", "shortName": "app.js"}, {"id": "static/index.html", "name": "index.html", "role": "high", "icon": "web", "text": "La page affichée dans le navigateur.", "origin": "claude", "lines": 20, "language": "HTML", "shortName": "index.html"}, {"id": "static/style.css", "name": "style.css", "role": "base", "icon": "web", "text": "L'apparence de la page : couleurs, tailles, disposition.", "origin": "claude", "lines": 249, "language": "CSS", "shortName": "style.css"}, {"id": "app.py", "name": "app.py", "role": "entry", "icon": "code", "text": "Serveur web du coach et boucle de synchronisation.", "origin": "header", "lines": 146, "language": "Python", "shortName": "app.py"}, {"id": "coach.py", "name": "coach.py", "role": "high", "icon": "code", "text": "Logique du coach : lecture assemblée, écriture contrôlée, liste de ce qui manque.", "origin": "header", "lines": 291, "language": "Python", "shortName": "coach.py"}, {"id": "config.py", "name": "config.py", "role": "base", "icon": "code", "text": "Configuration lue depuis l'environnement ou le fichier .env.", "origin": "header", "lines": 42, "language": "Python", "shortName": "config.py"}, {"id": "fit.py", "name": "fit.py", "role": "base", "icon": "code", "text": "Lecteur FIT minimal : points (message 20) et tours (message 19).", "origin": "header", "lines": 90, "language": "Python", "shortName": "fit.py"}, {"id": "garmin.py", "name": "garmin.py", "role": "base", "icon": "code", "text": "Client minimal de la Garmin Connect Personal API (lecture seule).", "origin": "header", "lines": 66, "language": "Python", "shortName": "garmin.py"}, {"id": "guide.md", "name": "guide.md", "role": "alone", "icon": "doc", "text": "Mode d'emploi pour l'assistant IA qui remplit et lit le tableau de bord.", "origin": "claude", "lines": 34, "language": "Markdown", "shortName": "guide.md"}, {"id": "LICENSE", "name": "LICENSE", "role": "alone", "icon": "doc", "text": "Conditions dans lesquelles on peut réutiliser le code.", "origin": "known", "lines": 21, "language": null, "shortName": "LICENSE"}, {"id": "README.md", "name": "README.md", "role": "alone", "icon": "doc", "text": "Présentation du projet : à lire en premier.", "origin": "known", "lines": 48, "language": "Markdown", "shortName": "README.md"}, {"id": "sante.py", "name": "sante.py", "role": "high", "icon": "code", "text": "Mesures quotidiennes fournies par l'API : sommeil, VFC, VO2 max, FC de repos, Body Battery, stress.", "origin": "header", "lines": 62, "language": "Python", "shortName": "sante.py"}, {"id": "store.py", "name": "store.py", "role": "core", "icon": "code", "text": "Base SQLite : la seule source de vérité du coach.", "origin": "header", "lines": 121, "language": "Python", "shortName": "store.py"}, {"id": "sync.py", "name": "sync.py", "role": "high", "icon": "code", "text": "Synchronisation Garmin -> base. L'ordre compte : l'utile d'abord, les gros téléchargements ensuite.", "origin": "header", "lines": 65, "language": "Python", "shortName": "sync.py"}, {"id": "test_app.py", "name": "test_app.py", "role": "test", "icon": "test", "text": "Tests avec un faux serveur Garmin et une base temporaire.", "origin": "header", "lines": 146, "language": "Python", "shortName": "test_app.py"}], "links": [{"from": "app.py", "to": "coach.py", "kind": "code"}, {"from": "app.py", "to": "config.py", "kind": "code"}, {"from": "app.py", "to": "garmin.py", "kind": "code"}, {"from": "app.py", "to": "sante.py", "kind": "code"}, {"from": "app.py", "to": "static/app.js", "kind": "code"}, {"from": "app.py", "to": "static/index.html", "kind": "code"}, {"from": "app.py", "to": "static/style.css", "kind": "code"}, {"from": "app.py", "to": "store.py", "kind": "code"}, {"from": "app.py", "to": "sync.py", "kind": "code"}, {"from": "coach.py", "to": "config.py", "kind": "code"}, {"from": "coach.py", "to": "fit.py", "kind": "code"}, {"from": "coach.py", "to": "store.py", "kind": "code"}, {"from": "sante.py", "to": "config.py", "kind": "code"}, {"from": "sante.py", "to": "store.py", "kind": "code"}, {"from": "static/index.html", "to": "static/app.js", "kind": "code"}, {"from": "static/index.html", "to": "static/style.css", "kind": "code"}, {"from": "store.py", "to": "config.py", "kind": "code"}, {"from": "sync.py", "to": "config.py", "kind": "code"}, {"from": "sync.py", "to": "garmin.py", "kind": "code"}, {"from": "sync.py", "to": "store.py", "kind": "code"}, {"from": "test_app.py", "to": "app.py", "kind": "test"}, {"from": "test_app.py", "to": "coach.py", "kind": "test"}, {"from": "test_app.py", "to": "config.py", "kind": "test"}, {"from": "test_app.py", "to": "garmin.py", "kind": "test"}, {"from": "test_app.py", "to": "sante.py", "kind": "test"}, {"from": "test_app.py", "to": "store.py", "kind": "test"}, {"from": "test_app.py", "to": "sync.py", "kind": "test"}], "roles": [{"id": "entry", "title": "Points d'entrée"}, {"id": "high", "title": "Assemblage"}, {"id": "core", "title": "Cœur"}, {"id": "base", "title": "Socle"}, {"id": "test", "title": "Tests"}], "name": "Coach", "summary": "Tableau de bord d'entraînement à la course : synchronise une montre Garmin dans SQLite et l'affiche dans une interface web. Python sans dépendance."}</script>
+<script type="application/json" id="data">{"zones": [{"id": "zone:entry", "title": "Points d'entrée", "path": "", "text": "Là où tout commence : aucun autre fichier du projet ne les utilise, ce sont eux qui font appel aux autres.", "blocks": ["app.py"]}, {"id": "zone:high", "title": "Assemblage", "path": "", "text": "Fichiers qui combinent plusieurs autres pour former les fonctions du programme.", "blocks": ["static/index.html", "coach.py", "sante.py", "sync.py"]}, {"id": "zone:core", "title": "Cœur", "path": "", "text": "Fichiers intermédiaires : ils s'appuient sur le socle et servent à l'assemblage.", "blocks": ["store.py"]}, {"id": "zone:base", "title": "Socle", "path": "", "text": "Les fondations : beaucoup s'en servent, et ils n'ont besoin d'aucun autre fichier du projet.", "blocks": ["static/app.js", "static/style.css", "config.py", "fit.py", "garmin.py"]}, {"id": "zone:test", "title": "Tests", "path": "", "text": "Vérifications automatiques que le programme fonctionne comme prévu.", "blocks": ["test_app.py"]}, {"id": "zone:alone", "title": "À part", "path": "", "text": "Documentation, réglages et fichiers sans lien détecté avec les autres.", "blocks": ["guide.md", "LICENSE", "README.md"]}], "blocks": [{"id": "static/app.js", "name": "app.js", "role": "base", "icon": "code", "text": "Anime la page : demande les données au serveur et dessine séances et courbes.", "origin": "claude", "lines": 612, "language": "JavaScript", "shortName": "app.js"}, {"id": "static/index.html", "name": "index.html", "role": "high", "icon": "web", "text": "La page affichée dans le navigateur.", "origin": "claude", "lines": 20, "language": "HTML", "shortName": "index.html"}, {"id": "static/style.css", "name": "style.css", "role": "base", "icon": "web", "text": "L'apparence de la page : couleurs, tailles, disposition.", "origin": "claude", "lines": 249, "language": "CSS", "shortName": "style.css"}, {"id": "app.py", "name": "app.py", "role": "entry", "icon": "code", "text": "Serveur web du coach et boucle de synchronisation.", "origin": "header", "lines": 146, "language": "Python", "shortName": "app.py"}, {"id": "coach.py", "name": "coach.py", "role": "high", "icon": "code", "text": "Logique du coach : lecture assemblée, écriture contrôlée, liste de ce qui manque.", "origin": "header", "lines": 291, "language": "Python", "shortName": "coach.py"}, {"id": "config.py", "name": "config.py", "role": "base", "icon": "code", "text": "Configuration lue depuis l'environnement ou le fichier .env.", "origin": "header", "lines": 42, "language": "Python", "shortName": "config.py"}, {"id": "fit.py", "name": "fit.py", "role": "base", "icon": "code", "text": "Lecteur FIT minimal : points (message 20) et tours (message 19).", "origin": "header", "lines": 90, "language": "Python", "shortName": "fit.py"}, {"id": "garmin.py", "name": "garmin.py", "role": "base", "icon": "code", "text": "Client minimal de la Garmin Connect Personal API (lecture seule).", "origin": "header", "lines": 66, "language": "Python", "shortName": "garmin.py"}, {"id": "guide.md", "name": "guide.md", "role": "alone", "icon": "doc", "text": "Mode d'emploi pour l'assistant IA qui remplit et lit le tableau de bord.", "origin": "claude", "lines": 34, "language": "Markdown", "shortName": "guide.md"}, {"id": "LICENSE", "name": "LICENSE", "role": "alone", "icon": "doc", "text": "Conditions dans lesquelles on peut réutiliser le code.", "origin": "known", "lines": 21, "language": null, "shortName": "LICENSE"}, {"id": "README.md", "name": "README.md", "role": "alone", "icon": "doc", "text": "Présentation du projet : à lire en premier.", "origin": "known", "lines": 48, "language": "Markdown", "shortName": "README.md"}, {"id": "sante.py", "name": "sante.py", "role": "high", "icon": "code", "text": "Mesures quotidiennes fournies par l'API : sommeil, VFC, VO2 max, FC de repos, Body Battery, stress.", "origin": "header", "lines": 62, "language": "Python", "shortName": "sante.py"}, {"id": "store.py", "name": "store.py", "role": "core", "icon": "code", "text": "Base SQLite : la seule source de vérité du coach.", "origin": "header", "lines": 121, "language": "Python", "shortName": "store.py"}, {"id": "sync.py", "name": "sync.py", "role": "high", "icon": "code", "text": "Synchronisation Garmin -> base. L'ordre compte : l'utile d'abord, les gros téléchargements ensuite.", "origin": "header", "lines": 65, "language": "Python", "shortName": "sync.py"}, {"id": "test_app.py", "name": "test_app.py", "role": "test", "icon": "test", "text": "Tests avec un faux serveur Garmin et une base temporaire.", "origin": "header", "lines": 146, "language": "Python", "shortName": "test_app.py"}], "links": [{"from": "app.py", "to": "coach.py", "kind": "code", "types": ["import"]}, {"from": "app.py", "to": "config.py", "kind": "code", "types": ["import"]}, {"from": "app.py", "to": "garmin.py", "kind": "code", "types": ["import"]}, {"from": "app.py", "to": "sante.py", "kind": "code", "types": ["import"]}, {"from": "app.py", "to": "static/app.js", "kind": "code", "types": ["cite"]}, {"from": "app.py", "to": "static/index.html", "kind": "code", "types": ["cite"]}, {"from": "app.py", "to": "static/style.css", "kind": "code", "types": ["cite"]}, {"from": "app.py", "to": "store.py", "kind": "code", "types": ["import"]}, {"from": "app.py", "to": "sync.py", "kind": "code", "types": ["import"]}, {"from": "coach.py", "to": "config.py", "kind": "code", "types": ["import"]}, {"from": "coach.py", "to": "fit.py", "kind": "code", "types": ["import"]}, {"from": "coach.py", "to": "store.py", "kind": "code", "types": ["import"]}, {"from": "sante.py", "to": "config.py", "kind": "code", "types": ["import"]}, {"from": "sante.py", "to": "store.py", "kind": "code", "types": ["import"]}, {"from": "static/index.html", "to": "static/app.js", "kind": "code", "types": ["charge"]}, {"from": "static/index.html", "to": "static/style.css", "kind": "code", "types": ["charge"]}, {"from": "store.py", "to": "config.py", "kind": "code", "types": ["import"]}, {"from": "sync.py", "to": "config.py", "kind": "code", "types": ["import"]}, {"from": "sync.py", "to": "garmin.py", "kind": "code", "types": ["import"]}, {"from": "sync.py", "to": "store.py", "kind": "code", "types": ["import"]}, {"from": "test_app.py", "to": "app.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "coach.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "config.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "garmin.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "sante.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "store.py", "kind": "test", "types": ["teste"]}, {"from": "test_app.py", "to": "sync.py", "kind": "test", "types": ["teste"]}], "roles": [{"id": "entry", "title": "Points d'entrée"}, {"id": "high", "title": "Assemblage"}, {"id": "core", "title": "Cœur"}, {"id": "base", "title": "Socle"}, {"id": "test", "title": "Tests"}], "name": "Coach", "summary": "Tableau de bord d'entraînement à la course : synchronise une montre Garmin dans SQLite et l'affiche dans une interface web. Python sans dépendance."}</script>
 <script>"use strict";
 const project = JSON.parse(document.getElementById("data").textContent);
 const blocks = new Map(project.blocks.map(b => [b.id, b]));
@@ -141,7 +142,7 @@ const ORIGINS = {
 
 /* Comme dans PlanteBar : le survol explique, le clic fige, un second clic libère. */
 let active = null, pinned = null, tab = "overview";
-const hidden = new Set(["test"]);
+const hidden = new Set(["teste"]);
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -150,8 +151,37 @@ function el(tag, className, text) {
   return node;
 }
 
+// Type -> bouton, intitulé vu de la source, intitulé vu de la cible.
+const LINK_TYPES = {
+  import: ["Importe", "Importe", "Importé par"],
+  herite: ["Hérite", "Hérite de ou implémente", "Repris par héritage par"],
+  utilise: ["Utilise", "Utilise", "Utilisé par"],
+  charge: ["Charge", "Charge", "Chargé par"],
+  lance: ["Lance", "Lance", "Lancé par"],
+  cite: ["Cite", "Cite", "Cité par"],
+  genere: ["Génère", "Génère", "Généré à partir de"],
+  teste: ["Teste", "Teste", "Testé par"],
+};
+
+/* Le premier type du lien qui n'est pas masqué : il donne la couleur de la flèche. */
+function shownType(link) {
+  return link.types.find(type => !hidden.has(type));
+}
+
+function drawFilters() {
+  for (const [type, [label]] of Object.entries(LINK_TYPES)) {
+    if (!project.links.some(l => l.types.includes(type))) continue;
+    const button = el("button", "t-" + type);
+    button.type = "button";
+    button.dataset.kind = type;
+    button.setAttribute("aria-pressed", !hidden.has(type));
+    button.append(el("i"), label);
+    $("filters").append(button);
+  }
+}
+
 function visibleLinks() {
-  return tab === "links" ? project.links.filter(l => !hidden.has(l.kind)) : project.links;
+  return tab === "links" ? project.links.filter(l => shownType(l)) : project.links;
 }
 
 function makeBlock(block) {
@@ -234,8 +264,11 @@ function showPanel() {
     if (ORIGINS[block.origin]) panel.append(el("p", "origin", ORIGINS[block.origin]));
     const links = visibleLinks();
     const other = id => row(blocks.get(id).name, blocks.get(id).text, id);
-    section(panel, "S'appuie sur", links.filter(l => l.from === block.id).map(l => other(l.to)));
-    section(panel, "Sert à", links.filter(l => l.to === block.id).map(l => other(l.from)));
+    for (const [type, [, outgoing, incoming]] of Object.entries(LINK_TYPES)) {
+      const typed = links.filter(l => l.types.includes(type));
+      section(panel, outgoing, typed.filter(l => l.from === block.id).map(l => other(l.to)));
+      section(panel, incoming, typed.filter(l => l.to === block.id).map(l => other(l.from)));
+    }
     for (const made of block.generates || []) {
       section(panel, `${made.source.split("/").pop()} génère ${made.files.length} fichier${made.files.length > 1 ? "s" : ""}`,
         made.files.map(f => row(f.path.split("/").pop(), `${f.tool} · ${f.path}`)));
@@ -369,7 +402,7 @@ function drawArrow(route) {
   }
   line.setAttribute("d", d + curve(from, last, out, into));
   head.setAttribute("points", `${end.x},${end.y} ${last.x},${end.y - 3.5} ${last.x},${end.y + 3.5}`);
-  group.setAttribute("class", "arrow " + link.kind);
+  group.setAttribute("class", "arrow t-" + shownType(link));
   group.dataset.from = link.from;
   group.dataset.to = link.to;
   group.append(line, head);
@@ -382,11 +415,12 @@ function breakable(name) {
 }
 
 function drawLinks() {
-  const graph = $("graph"), links = project.links.filter(l => !hidden.has(l.kind));
+  const graph = $("graph"), links = project.links.filter(l => shownType(l));
   graph.replaceChildren();
   const used = new Set(links.flatMap(l => [l.from, l.to]));
   // Un modèle ou une grammaire n'importe rien : sans colonne à part, on ne pourrait pas cliquer dessus.
-  const makers = project.blocks.filter(b => b.generates && !used.has(b.id)).map(b => b.id);
+  const colored = new Set(project.roles.map(role => role.id));
+  const makers = project.blocks.filter(b => b.generates && !colored.has(b.role)).map(b => b.id);
   if (!links.length && !makers.length) {
     graph.append(el("p", "", "Aucun lien à afficher entre les fichiers de ce projet."));
     return;
@@ -394,6 +428,10 @@ function drawLinks() {
   const roles = project.roles.map(role => ({ role, ids: project.blocks.filter(b => b.role === role.id && used.has(b.id)).map(b => b.id) }))
     .filter(c => c.ids.length);
   if (makers.length) roles.unshift({ role: { title: "Génère du code" }, ids: makers });
+  // Cible d'un seul lien « génère » : elle n'a pas de rôle, mais sa flèche a besoin d'un bloc.
+  const placed = new Set(roles.flatMap(c => c.ids));
+  const rest = [...used].filter(id => !placed.has(id));
+  if (rest.length) roles.push({ role: { title: "Code généré" }, ids: rest });
   // Les tests appellent tout le reste : à gauche, leurs flèches vont dans le même sens que les autres.
   roles.sort((a, b) => (b.role.id === "test") - (a.role.id === "test"));
   const columns = orderColumns(roles.map(c => c.ids), links);
@@ -431,6 +469,7 @@ function show(name) {
 }
 
 for (const button of document.querySelectorAll("[role=tab]")) button.addEventListener("click", () => show(button.dataset.tab));
+drawFilters();
 for (const button of document.querySelectorAll("[data-kind]")) button.addEventListener("click", event => {
   event.stopPropagation();
   const kind = button.dataset.kind;
